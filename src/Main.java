@@ -46,7 +46,7 @@ public class Main {
         System.out.println("============================================");
 
         System.out.println("Search by Place");
-        prods = service.getProductByPlace("shelf");
+        prods = service.getProductByPlace("white table");
         for(Product pr : prods) {
             System.out.println(pr);
         }

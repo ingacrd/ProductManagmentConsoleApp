@@ -1,6 +1,7 @@
 import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 public class ProductService {
 List<Product> products = new ArrayList<>();
@@ -14,48 +15,28 @@ List<Product> products = new ArrayList<>();
     }
 
     public Product getProduct(String name) {
-
-        for(Product p : products){
-            if(p.getName().equals(name))
-                return p;
-        }
-        return null;
+        return products.stream().filter(p->p.getName().equals(name)).findFirst().orElse(null);
     }
 
     public List<Product> getProductWithText(String text) {
         String str = text.toLowerCase();
-        List<Product> prods = new ArrayList<>();
 
-        for(Product p : products){
-            String name = p.getName().toLowerCase();
-            String place = p.getPlace().toLowerCase();
-            if(name.contains(text) || place.contains(text))
-                prods.add(p);
-        }
+        return products.stream()
+                .filter(p->(p.getName().toLowerCase().contains(str))||
+                        p.getPlace().toLowerCase().contains(str))
+                .toList();
 
-        return prods;
     }
 
     public List<Product> getProductByPlace (String text){
-        String str = text.toLowerCase();
-        List<Product> prods = new ArrayList<>();
+        return products.stream()
+                .filter(p->p.getPlace().toLowerCase().equals(text.toLowerCase()))
+                .toList();
 
-        for(Product p : products){
-            String place = p.getPlace().toLowerCase();
-
-            if(place.equals(text)) prods.add(p);
-        }
-        return prods;
     }
 
     public List<Product> getProductOutOfWarranty (){
-        int currentYear = Year.now().getValue();
-        List<Product> prods = new ArrayList<>();
-        for(Product p : products){
-            int warranty = p.getWarranty();
-            if(currentYear > warranty+1) prods.add(p);
-        }
-        return prods;
+        return products.stream().filter(p->p.getWarranty()+1<Year.now().getValue()).toList();
     }
 
 }
